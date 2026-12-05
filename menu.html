@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171512">
+  <meta name="description" content="Conheça o menu do Chopp 070: chopp, bebidas e petiscos." />
+  <title>Menu | Chopp 070</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu-page">
+  <div class="topline"><span>GOIÂNIA · GO</span><span>CHOPP GELADO, MESA CHEIA E BRINDE ALEGRIA</span></div>
+  <header class="site-header"><a class="brand" href="index.html"><img src="assets/logo-negative.png" alt="Chopp 070"></a><button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false">☰</button><nav class="main-nav"><a href="index.html">Início</a><a class="active" href="menu.html">Menu</a><a href="index.html#historia">Nossa história</a><a href="index.html#contato">Contato</a></nav><a class="button button-small" href="index.html#contato">Fale com a gente <span>↗</span></a></header>
+  <main>
+    <section class="menu-hero"><p class="eyebrow">O que vai ser hoje?</p><h1>Um brinde<br><em>à alegria.</em></h1><p>Escolha seu chopp, peça algo para compartilhar e aproveite o momento.</p><div class="menu-hero-seal">CHOPP<br><b>070</b></div></section>
+    <div class="menu-toolbar"><div class="menu-tabs" id="menuTabs"><button class="active" data-category="Todos">Tudo</button><button data-category="Chopp">Chopp</button><button data-category="Bebidas">Bebidas</button><button data-category="Porções">Porções</button><button data-category="Frios e extras">Frios e extras</button></div><button class="admin-open" id="openAdmin">⚙ Editar cardápio <span>DEMO</span></button></div>
+    <section class="menu-listing" id="menuListing" aria-live="polite"></section>
+    <section class="menu-cta"><div><p class="eyebrow">Já escolheu?</p><h2>Agora é só<br><em>chamar a gente.</em></h2></div><a class="button" href="https://wa.me/5562982209155" target="_blank" rel="noopener">Peça pelo WhatsApp <span>↗</span></a></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><img src="assets/logo-negative.png" alt="Chopp 070"></a><span>Chopp 070 · Brinde alegria.</span><div><a href="index.html">Início</a><a href="index.html#contato">Contato</a></div><small>© 2026 Chopp 070</small></footer>
+
+  <dialog id="adminDialog" class="demo-dialog admin-dialog"><form method="dialog" class="dialog-close"><button aria-label="Fechar">×</button></form><div id="loginStage"><p class="eyebrow">Acesso demonstrativo</p><h2>Área de edição</h2><p>Este login serve apenas para apresentar o fluxo. Não é uma autenticação real.</p><label>Usuário<input id="demoUser" autocomplete="username" placeholder="Digite o usuário"></label><label>Senha<input id="demoPass" type="password" autocomplete="current-password" placeholder="Digite a senha"></label><p class="login-hint">Acesso da demonstração: <b>demo</b> / <b>070</b></p><button class="button" id="demoLogin" type="button">Entrar no painel <span>↗</span></button><p class="form-note" id="loginError" role="status"></p></div>
+    <div id="editorStage" hidden><p class="eyebrow">Demonstração · painel visual</p><h2>Editar cardápio</h2><p>As alterações ficam neste navegador e podem ser apagadas ao limpar os dados locais.</p><div class="editor-form"><label>Nome do item<input id="itemName" placeholder="Ex.: Fritas da casa"></label><div class="form-row"><label>Categoria<select id="itemCategory"><option>Chopp</option><option>Bebidas</option><option>Porções</option><option>Frios e extras</option></select></label><label>Preço<input id="itemPrice" placeholder="R$ 00,00"></label></div><label>Descrição<input id="itemDescription" placeholder="Descrição curta (opcional)"></label><label class="upload-label">Foto do item<input id="itemImage" type="file" accept="image/*"></label><button class="button" id="addItem" type="button">Adicionar item <span>＋</span></button></div><div class="editor-footer"><button class="text-link" id="resetMenu" type="button">Restaurar cardápio inicial</button><button class="text-link" id="demoLogout" type="button">Sair do painel</button></div></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
