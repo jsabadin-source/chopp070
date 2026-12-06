@@ -63,9 +63,36 @@ const menuKey='chopp070-demo-menu-v1';
 const bannerKey='chopp070-demo-banners-v1';
 const getMenu=()=>{try{const saved=JSON.parse(localStorage.getItem(menuKey));return saved?saved.map(item=>({...menuSeed.find(seed=>seed.id===item.id),...item})):structuredClone(menuSeed)}catch{return structuredClone(menuSeed)}};
 const saveMenu=(items)=>localStorage.setItem(menuKey,JSON.stringify(items));
-const toast=(message)=>{const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)};
-
-// Links remain editable placeholders until the business confirms its official profiles and contact details.
+const toast=(message)=>{const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)};// Official social destinations and inline transparent icons for dark and yellow surfaces.
+const socialUrls={facebook:'https://www.facebook.com/profile.php?id=61577947887152',instagram:'https://www.instagram.com/chopp070/',whatsapp:'https://wa.me/5562999507504'};
+const socialSvgs={
+ facebook:'<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.55 21v-7.42h2.49l.37-2.89h-2.86V8.84c0-.84.23-1.41 1.43-1.41h1.53V4.84c-.26-.04-1.16-.11-2.21-.11-2.19 0-3.69 1.34-3.69 3.8v2.12H8.13v2.89h2.48V21h2.94Z"/></svg>',
+ instagram:'<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.6" r="1.1" fill="currentColor"/></svg>',
+ whatsapp:'<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.4 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.7A8.4 8.4 0 1 1 20.4 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 7.8c-.3.4-.7 1.1-.6 2.1.1 1.1.9 2.3 2.1 3.6 1.2 1.2 2.5 2 3.6 2.1 1 .1 1.7-.3 2.1-.7l.7-1.2-2.5-1.3-.9 1.1c-.7-.3-1.6-1-2.4-1.8-.8-.8-1.4-1.7-1.7-2.4l1.1-.9-1.3-2.5L8 7.8Z" fill="currentColor"/></svg>'
+};
+const syncSocialIcons=(root=document)=>{
+ const elements=[];
+ if(root.matches?.('a,.feed-tile span'))elements.push(root);
+ elements.push(...(root.querySelectorAll?.('a,.feed-tile span')||[]));
+ elements.forEach(el=>{
+  const label=(el.textContent||'').trim().toLowerCase();
+  const href=(el.getAttribute?.('href')||'').toLowerCase();
+  let type=el.dataset.socialIcon||'';
+  if(el.matches('a')&&!el.matches('.feed-tile')&&(el.dataset.config==='facebook'||label==='facebook'))type='facebook';
+  else if(el.matches('a')&&!el.matches('.feed-tile')&&(el.dataset.config==='instagram'||label==='instagram'))type='instagram';
+  else if(el.matches('a')&&!el.matches('.feed-tile')&&(label.includes('whatsapp')||href.includes('wa.me')||href.startsWith('tel:')))type='whatsapp';
+  else if(el.matches('.feed-tile span')&&label.startsWith('instagram'))type='instagram';
+  if(!socialSvgs[type])return;
+  if(el.matches('a')){
+   if(type==='facebook'||(el.dataset.config&&(!href||href==='#'))||(type==='whatsapp'&&href==='#'))el.href=socialUrls[type];
+   if(type==='facebook'||type==='instagram'||href.includes('wa.me')||href==='#'){el.target='_blank';el.rel='noopener';}
+  }
+  el.dataset.socialIcon=type;
+  if(!el.querySelector(':scope > .social-icon'))el.insertAdjacentHTML('afterbegin',socialSvgs[type]);
+ });
+};
+syncSocialIcons();
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)syncSocialIcons(node)}))).observe(document.body,{childList:true,subtree:true});
 document.querySelectorAll('[data-config]').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#'){e.preventDefault();toast('O link oficial do Facebook será inserido após confirmação.')}}));
 
 document.querySelectorAll('.menu-toggle').forEach(btn=>btn.addEventListener('click',()=>{const nav=document.querySelector('.main-nav');const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'×':'☰'}));
