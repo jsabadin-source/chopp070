@@ -8,3 +8,13 @@
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;z-index:0;transition:opacity .45s ease}.hero-art:before,.hero-art:after{display:none}.hero-art{background:#171512}.hero-grain{z-index:1;pointer-events:none}.hero-shade{z-index:2}.hero-content,.hero-foot,.edit-banners{z-index:3}.feature-photo.has-photo{background-image:var(--section-photo);background-size:cover;background-position:center}.feature-photo.has-photo:before,.feature-photo.has-photo:after{display:none}.gallery-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.gallery-image:before{z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 65%)}.gallery-caption{position:relative;z-index:2}.feed-tile{background-image:linear-gradient(0deg,rgba(14,12,10,.82),rgba(14,12,10,.13)),var(--feed-photo);background-size:cover;background-position:center}.feed-tile:before{display:none}.item-image img{display:block}.item-image:after{content:none}.photo-tag{position:absolute;z-index:1;bottom:10px;left:10px;padding:5px 7px;background:rgba(20,17,14,.72);color:#f5e7d7;font:700 10.5px var(--heading);letter-spacing:.12em}.contact-details{margin:20px 0 0;font-size:18px;line-height:1.9}.contact-details a{text-decoration:underline;text-decoration-color:rgba(23,21,18,.35);text-underline-offset:3px}
 
 @media(max-width:640px){.menu-listing{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 16px 64px}.item-image{height:220px}.item-copy{padding:18px 16px}.menu-tabs button{padding:12px 14px;min-height:44px}.admin-open{padding:13px 16px;min-height:48px}.menu-cta .button{min-height:54px;padding:16px 22px}}
+
+/* Chopp 070: ajustes da revisão visual */
+.hero-foot{justify-content:flex-end}
+.visit-map-column{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0}
+.map-card{display:block;width:100%;height:340px;position:relative;overflow:hidden;background:#211e1a;color:var(--cream)}
+.map-card:before,.map-card:after{display:none}
+.map-card iframe{display:block;width:100%;height:100%;border:0}
+.visit-map-column>.button{align-self:flex-start}
+.footer-credit{font-size:13.5px;text-decoration:none;white-space:nowrap}
+@media(max-width:640px){.visit-map-column{gap:14px}.map-card{height:265px}}
