@@ -30,3 +30,6 @@
 /* Keep enlarged titles and prices aligned consistently. */
 .item-copy-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
 .item-copy h3{min-width:0}
+
+/* Improve mobile menu reading and controls. */
+@media(max-width:640px){.item-copy p:not(.ingredient-description){font-size:18px;line-height:1.5}.menu-tabs button,.admin-open{font-size:16.5px}.menu-cta .button{font-size:19.5px}}
