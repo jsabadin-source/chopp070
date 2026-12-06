@@ -26,3 +26,7 @@
 .item-copy h3{font-size:22.5px}
 .item-copy p.ingredient-description{font-size:13px;line-height:1.45}
 @media(max-width:640px){.item-copy h3{font-size:19.5px}.item-copy p.ingredient-description{font-size:13.5px}}
+
+/* Keep enlarged titles and prices aligned consistently. */
+.item-copy-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.item-copy h3{min-width:0}
